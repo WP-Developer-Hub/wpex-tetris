@@ -345,7 +345,7 @@ if ( ! function_exists( 'universal_theme_custom_logo' ) ) {
         $logo_attr = apply_filters('get_custom_logo_image_attributes', $logo_attr, $logo_id, $blog_id);
 
         // Retrive Custom Logo
-        $logo = wp_get_attachment_image($logo_id, 'full', false, esc_attr($logo_attr));
+        $logo = wp_get_attachment_image($logo_id, 'full', false, $logo_attr);
 
         // Init Opening A Tags
         $html = '<a href="' . esc_url(home_url('/')) . '" rel="home" class="' . esc_attr($class) . '" aria-label="'. esc_attr($aria_label) .'">';

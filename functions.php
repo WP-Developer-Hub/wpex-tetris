@@ -411,7 +411,7 @@ add_filter('the_content_more_link','__return_false', PHP_INT_MAX);
  * @since 1.0.0
  */
 if ( ! function_exists( 'wpex_excerpt' ) ) {
-    function wpex_excerpt( $length = 20, $readmore = false ) {
+    function wpex_excerpt( $length = 6, $readmore = false ) {
         global $post;
         // Get excerpt or content
         $jump_point = '';
