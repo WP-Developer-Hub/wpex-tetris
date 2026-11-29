@@ -415,26 +415,29 @@ if ( ! function_exists( 'wpex_excerpt' ) ) {
         global $post;
         // Get excerpt or content
         $jump_point = '';
+        $is_locked = post_password_required();
         $post_format = get_post_format($post->ID);
+        $password_message = __('This content is protected.', 'tetris');
+        $length = intval(apply_filters('wpex_excerpt_length', $length));
         $text = has_excerpt($post->ID) ? $post->post_excerpt : $post->post_content;
         $trimmed_text = trim(str_replace('&nbsp;', '', wp_strip_all_tags(strip_shortcodes($text))));
         $is_empty = empty( $trimmed_text );
         $use_more = (strpos($post->post_content, '<!--more-->') !== false && !has_excerpt($post->ID));
 
-        $length = intval(apply_filters('wpex_excerpt_length', $length));
-
-        $spacer = !post_password_required() && $is_empty ? '' : wpx_spacer('#eee');
-        $classes = !post_password_required() && $is_empty ? 'u-none' : 'u-wrap-text u-trim';
+        $spacer = !$is_locked && $is_empty ? '' : wpx_spacer('#eee');
+        $classes = !$is_locked && $is_empty ? 'u-none' : 'u-wrap-text u-trim';
 
         $output = '<div class="' . esc_attr($classes) . '" style="--u-line-clamp: ' . esc_attr($length) . ';">';
-        if ( ! post_password_required() && ! $is_empty ) {
+        if ( ! $is_locked && ! $is_empty ) {
             $output .= wp_trim_words($trimmed_text, ($length * 10));
         } else {
-            $output .= post_password_required() ? __( 'This content is protected. Log in or enter the password to view the full content.', 'tetris' ) : '';
+            if ( $is_locked ) {
+                $output .= esc_html(apply_filters('wpex_passwored_required_message', $password_message));
+            }
         }
         $output .= '</div>';
 
-        if ( ! post_password_required() && !$is_empty && apply_filters('wpex_read_more', $readmore) ) {
+        if ( ! $is_locked && !$is_empty && apply_filters('wpex_read_more', $readmore) ) {
             if ( empty( $post_format ) ) {
                 $jump_point = ($use_more ? '#more-' . intval($post->ID) : '#post-entry');
             } else {
