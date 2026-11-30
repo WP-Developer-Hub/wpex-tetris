@@ -432,7 +432,7 @@ if ( ! function_exists( 'wpex_excerpt' ) ) {
             $output .= wp_trim_words($trimmed_text, ($length * 10));
         } else {
             if ( $is_locked ) {
-                $output .= esc_html(apply_filters('wpex_passwored_required_message', $password_message));
+                $output .= wp_strip_all_tags(apply_filters('wpex_passwored_required_message', $password_message));
             }
         }
         $output .= '</div>';
