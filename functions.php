@@ -32,14 +32,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 $dir = get_template_directory();
 
-require_once $dir .'/inc/theme-customizer.php' ;
-require_once $dir .'/inc/scripts.php' ;
-require_once $dir .'/inc/widget-areas.php' ;
-require_once $dir .'/inc/helper-functions.php' ;
-
-if ( ! defined('WP_DEBUG') || ! WP_DEBUG ) {
-    require_once $dir . '/inc/updates.php';
-}
+require_once $dir .'/inc/theme-customizer.php';
+require_once $dir .'/inc/scripts.php';
+require_once $dir .'/inc/widget-areas.php';
+require_once $dir .'/inc/helper-functions.php';
 
 if (!is_admin()) {
     require_once $dir .'/inc/comments.php';
@@ -47,6 +43,16 @@ if (!is_admin()) {
 } else {
     require_once $dir .'/inc/class-universal-meta-box/universal-meta-box.php';
 }
+
+add_action('init', function () use ($dir) {
+    if (!defined('WP_DEBUG') || !WP_DEBUG) {
+        require_once $dir . '/inc/updates.php';
+    }
+
+    if (is_admin() && get_theme_support('post-formats')) {
+        require_once $dir . '/inc/class-universal-meta-box/universal-meta-box.php';
+    }
+});
 
 /**
  * Theme setup
