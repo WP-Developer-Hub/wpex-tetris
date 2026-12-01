@@ -8,73 +8,72 @@
  */
 if (!defined('ABSPATH')) { return; }
 
-// Fetch available post formats
 $post_formats = get_theme_support('post-formats');
 
 if ($post_formats && is_array($post_formats[0])) {
-    $all_link_url = remove_query_arg(
-        ['post_format', 'paged'],
-        get_pagenum_link(1, false)
-    );
-
-    // Initialize format-specific counts
+    $max_pages = [];
     $format_counts = [];
-
-    // Loop through each post format
+    $search_query = get_search_query();
+    $per_page = max(1, (int) get_option('posts_per_page', 10));
+    $all_link_url = remove_query_arg(['post_format', 'paged']);
+    $current_page = max(1, (int) get_query_var('paged'), (int) get_query_var('page'));
+    
     foreach ($post_formats[0] as $post_format) {
-        $post_format_slug = esc_attr($post_format);
-
-        // Get the number of posts with the current post format
-        $args = array(
-            's' => get_search_query(),
-            'posts_per_page' => -1,
+        $post_format_slug = sanitize_key($post_format);
+        $post_count_query = new WP_Query(array(
+            'nopaging' => true,
+            's' => $search_query,
+            'post_status' => 'publish',
             'tax_query' => array(
                 array(
-                    'taxonomy' => 'post_format',
                     'field' => 'slug',
+                    'taxonomy' => 'post_format',
                     'terms' => array('post-format-' . $post_format_slug),
                 ),
             ),
-            'post_status' => 'publish',
-        );
+        ));
 
-        $post_count_query = new WP_Query($args);
+        $found = (int) $post_count_query->found_posts;
+        $format_counts[$post_format_slug] = $found;
+        $max_pages[$post_format_slug] = ($found > 0) ? (int) ceil($found / $per_page) : 0;
 
-        // Store format-specific post count
-        $format_counts[$post_format_slug] = $post_count_query->found_posts;
-
-        // Reset post data after the query
         wp_reset_postdata();
     }
 
-    // Get total search results count
     $total_post_query = new WP_Query(array(
-        's' => get_search_query(),
-        'posts_per_page' => -1,
+        'nopaging' => true,
+        's' => $search_query,
         'post_status' => 'publish',
     ));
+    $total_found = (int) $total_post_query->found_posts;
+    wp_reset_postdata();
     ?>
 
     <div class="u-margin-top-10 u-grid u-grid-col-s u-flex-gap-10 u-tt-all-uppercase ufc_search">
-        <a href="<?php echo esc_url($all_link_url); ?>" class="u-link-button u-block-100 u-flex u-flex-row u-flex-nowrap u-ai-c u-jc-sb<?php echo universal_search_filter_item_class('all'); ?>" role="button" tabindex="0">
-            <span><?php echo __('All', 'tetris'); ?></span>
-            &nbsp;<span>(<?php echo esc_html($total_post_query->found_posts); ?>)</span>
+        <a href="<?php echo esc_url($all_link_url); ?>" class="u-link-button u-block-100 u-flex u-flex-row u-flex-nowrap u-ai-c u-jc-sb<?php echo esc_attr(universal_search_filter_item_class('all')); ?>" role="button" tabindex="0">
+            <span><?php echo esc_html__('All', 'tetris'); ?></span>
+            &nbsp;<span>(<?php echo esc_html($total_found); ?>)</span>
         </a>
 
         <?php
-        // Loop through each post format to display links with counts
         foreach ($post_formats[0] as $post_format) {
-            $post_format_slug = esc_attr($post_format);
-            $post_format_url = add_query_arg('post_format', $post_format_slug, $all_link_url);
+            $post_format_slug = sanitize_key($post_format);
+            $format_max_page = $max_pages[$post_format_slug] ?? 0;
+            $format_count = $format_counts[$post_format_slug] ?? 0;
+
+            $base_url = ($format_max_page < $current_page)
+                ? remove_query_arg(['post_format', 'paged'], get_pagenum_link(1, false))
+                : remove_query_arg(['post_format', 'paged']);
+
+            $post_format_url = add_query_arg('post_format', $post_format_slug, $base_url);
             ?>
-            <a href="<?php echo esc_url($post_format_url); ?>" class="u-link-button u-block-100 u-flex u-flex-row u-flex-nowrap u-ai-c u-jc-sb<?php echo universal_search_filter_item_class($post_format_slug); ?>" role="button" tabindex="0">
-                <span><?php echo ucfirst(esc_html($post_format)); ?></span>
-                &nbsp;<span>(<?php echo esc_html($format_counts[$post_format_slug]); ?>)</span>
+            <a href="<?php echo esc_url($post_format_url); ?>" class="u-link-button u-block-100 u-flex u-flex-row u-flex-nowrap u-ai-c u-jc-sb<?php echo esc_attr(universal_search_filter_item_class($post_format_slug)); ?>" role="button" tabindex="0">
+                <span><?php echo esc_html(ucfirst($post_format_slug)); ?></span>
+                &nbsp;<span>(<?php echo esc_html($format_count); ?>)</span>
             </a>
-        <?php
+            <?php
         }
-    ?>
+        ?>
     </div>
     <?php
 }
-?>
