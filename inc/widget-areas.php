@@ -44,7 +44,7 @@ function wpex_widget_areas() {
         'after_title'   => '</h3>',
 	) );
 	register_sidebar( array(
-		'name'         => __( 'Footer 3','tetris'),
+		'name'          => __( 'Footer 3','tetris'),
 		'id'            => 'footer-three',
 		'description'   => __( 'Widgets in this area are used in the third footer column','tetris' ),
         'before_widget' => '<section class="footer-widget %2$s clearfix">',

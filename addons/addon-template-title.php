@@ -39,7 +39,7 @@ if (!defined('ABSPATH')) { return; }
                     ? sprintf(/* translators: %s: posts made prefix */ __('%s This Year', 'tetris'), $prefix)
                     : sprintf(/* translators: 1: posts made prefix, 2: datetime attribute, 3: archive year */ __('%s In: <time datetime="%s">%s</time>', 'tetris'), $prefix, esc_attr($archive_year_datetime), esc_html($archive_year));
                 break;
-            case is_tax():
+            case is_tax() && !is_day() && !is_month() && !is_year() && !is_post_type_archive() && !is_category() && !is_tag() && !is_search() && !is_author():
                 $template_title = esc_html(single_term_title('', false));
                 break;
             case is_post_type_archive():
@@ -58,10 +58,11 @@ if (!defined('ABSPATH')) { return; }
                 $template_title = sprintf(/* translators: %s: search query */ esc_html__("Search Results For: \"%s\"", "tetris"), esc_html(get_search_query()));
                 break;
             case is_author():
-                $template_title = sprintf(/* translators: %s: author name */ esc_html__("Posts By: %s", "tetris"), esc_html(get_the_author()));
+                $author_name = get_the_author_meta('display_name', get_query_var('author'));
+                $template_title = sprintf(/* translators: %s: author name */ esc_html__("Posts By: %s", "tetris"), esc_html($author_name));
                 break;
             default:
-                $template_title = get_the_archive_title();
+                $template_title = esc_html(get_the_archive_title());
                 break;
         }
         echo wp_kses_post($template_title);
