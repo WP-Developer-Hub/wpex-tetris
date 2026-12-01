@@ -9,6 +9,7 @@
 if (!defined('ABSPATH')) { return; }
 
 $post_formats = get_theme_support('post-formats');
+global $wp_query;
 
 if ($post_formats && is_array($post_formats[0])) {
     $max_pages = [];
@@ -31,6 +32,8 @@ if ($post_formats && is_array($post_formats[0])) {
                     'terms' => array('post-format-' . $post_format_slug),
                 ),
             ),
+            'post_type' => $wp_query->get('post_type') ?: 'any',
+            'has_password' => $wp_query->get('has_password', null)
         ));
 
         $found = (int) $post_count_query->found_posts;
@@ -39,11 +42,12 @@ if ($post_formats && is_array($post_formats[0])) {
 
         wp_reset_postdata();
     }
-
     $total_post_query = new WP_Query(array(
         'nopaging' => true,
         's' => $search_query,
         'post_status' => 'publish',
+        'post_type' => $wp_query->get('post_type') ?: 'any',
+        'has_password' => $wp_query->get('has_password', null)
     ));
     $total_found = (int) $total_post_query->found_posts;
     wp_reset_postdata();
