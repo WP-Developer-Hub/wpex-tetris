@@ -48,8 +48,7 @@ if ( have_posts()) : while ( have_posts()) : the_post(); ?>
             ?>
 
             <?php if (get_theme_mod('universal_toggle_post_tags', true) && !empty(get_the_tags())) : ?>
-                <section aria-labelledby="post-tags-heading">
-                    <h4 id="post-tags-heading" class="screen-reader-text"><?php echo __('Post Tags', 'tetris'); ?></h4>
+                <section aria-label="<?php esc_attr_e('Post Tags', 'tetris'); ?>">
                     <?php
                         echo wpx_spacer();
                         the_tags( '<div id="post-tags" class="u-flex u-flex-wrap u-flex-gap-5">', '', '</div>' );

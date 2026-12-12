@@ -10,8 +10,7 @@
  */ ?>
 
 <aside id="sidebar" class="u-wide clearfix">
-    <section class="sidebar-box widget_search clearfix">
-        <h4 class="screen-reader-text"><?php _e('Search', 'tetris'); ?></h4>
+    <section class="sidebar-box widget_search clearfix" aria-label="<?php esc_attr_e('Search', 'tetris'); ?>">
         <?php get_search_form(); ?>
     </section>
     <div class="sidebar-widgets clearfix">
