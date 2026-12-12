@@ -122,7 +122,7 @@ if ( ! function_exists( 'universal_get_copyright_info' ) ) {
         $message = str_replace('[trademark_symbol]', '&trade;', $message);
         $message = str_replace('[site_name]', $site_name, $message);
         $message = str_replace('[current_date]', $current_year, $message);
-    
+
         // Check if started date is not the same as current year and replace placeholders accordingly
         if ($started_date >= $current_year) {
             // FIXED: Pass arrays for what to find and what to replace, targeting $message correctly
@@ -356,6 +356,7 @@ if ( ! function_exists( 'universal_theme_custom_logo' ) ) {
         } else {
             $html .= '<h1 class="u-fs-50 blogname">' . esc_html($blog_name) . '</h1>';
         }
+
         // Init Closing A Tags
         $html .= '</a>';
 
@@ -401,7 +402,7 @@ if ( ! function_exists( 'wpx_get_post_count' ) ) {
  * Customize the comment form fields.
  *
  * @param array $fields The default comment form fields.
- * @return array        The modified comment form fields.
+ * @return array The modified comment form fields.
  */
 if ( ! function_exists( 'body_class_slugs' ) ) {
     function body_class_slugs($classes) {
@@ -438,7 +439,7 @@ if ( ! function_exists( 'body_class_slugs' ) ) {
  * Customize default settings for WordPress galleries.
  *
  * @param array $settings The default gallery settings.
- * @return array          The modified gallery settings.
+ * @return array The modified gallery settings.
  */
 if ( ! function_exists( 'universal_gallery_defaults' ) ) {
     function universal_gallery_defaults( $settings ) {
@@ -702,7 +703,7 @@ if ( ! function_exists( 'wpex_get_post_author' ) ) {
     function wpex_get_post_author() {
         $html = '';
         $class = is_single() ? ' class="single-post-meta-divider"' : '';
-        
+
         if (wpex_post_type_supports('author')) {
             $html .= '<li' . $class . '>';
             $html .= '<strong>' . esc_html__('By', 'tetris') . ': </strong>';
@@ -754,7 +755,7 @@ if ( ! function_exists( 'wpex_add_comment_action_link' ) ) {
         if (!empty($aria_label)) {
             $aria_attr = ' aria-label="' . esc_attr($aria_label) . '"';
         }
-        
+
         $links = '<span>';
         $links .= '<a href="' . $url . '" class="comment-action-link"' . $confirm_attr . $aria_attr . '>' . esc_html($link_text) . '</a>';
         $links .= '</span>';
@@ -781,14 +782,14 @@ if ( ! function_exists( 'wpex_is_post_modified' ) ) {
 if ( ! function_exists( 'wpex_get_custom_post_type' ) ) {
     function wpex_get_custom_post_type() {
         $post_type = get_post_type();
-        
+
         // Exclude standard WordPress post types ('post' and 'page')
         $standard_types = array('post', 'page', 'attachment');
-        
+
         if (empty($post_type) || in_array($post_type, $standard_types, true)) {
             return '';
         }
-        
+
         return $post_type;
     }
 }

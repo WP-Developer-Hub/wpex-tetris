@@ -17,31 +17,31 @@ if (!class_exists('Universal_Menu_Walker_2_0')) {
         // Override the start_lvl method to modify sub-menu (ul) output
         public function start_lvl( &$output, $depth = 0, $args = null ) {
             $indent = str_repeat( "\t", $depth );
-    
+
             // Use a unique ID for each submenu
             $submenu_id = 'mobile-sub-menu-' . $depth;
-    
+
             // Open the submenu container
             $output .= "$indent<ul class=\"sub-menu sub-menu-level-$depth\" id=\"$submenu_id\">\n";
         }
-    
+
         // Override the start_el method to modify menu item (li) output
         public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
             $indent = ( $depth ) ? str_repeat( "\t", $depth ) : '';
-    
+
             // Get the menu item ID and classes
             $menu_item_id = 'mobile-menu-item-' . $item->ID;
             $menu_item_link_id = 'mobile-menu-item-link-' . $item->ID;
             $classes = empty( $item->classes ) ? array() : (array) $item->classes;
-    
+
             // Add necessary classes
             $classes[] = 'menu-item';
             if ( $args->walker->has_children ) {
                 $classes[] = 'menu-item-has-children';
             }
-    
+
             // Determine icon based on depth
-    
+
             // Build the menu item output
             $output .= $indent . '<li id="' . esc_attr( $menu_item_id ) . '" class="' . implode( ' ', $classes ) . '">';
 
@@ -83,17 +83,17 @@ if (!class_exists('Universal_Menu_Walker_2_0')) {
                 $output .= $a_tag;
             }
         }
-    
+
         // Override the end_el method to modify menu item (li) closing tag
         public function end_el( &$output, $item, $depth = 0, $args = null ) {
             $output .= '</li>';
-    
+
             // Close details tag if item has children
             if ( $args->walker->has_children ) {
                 $output .= '</details>';
             }
         }
-    
+
         // Override the end_lvl method to modify sub-menu (ul) closing tag
         public function end_lvl( &$output, $depth = 0, $args = null ) {
             $indent = str_repeat( "\t", $depth );
